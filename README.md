@@ -110,7 +110,7 @@ Kies voor elk gescoord item enkele concrete semantische tags uit `semanticTags.t
 
 ### Lokale simulatie
 
-Gebruik een ondersteunde Node 20- of 22-versie en installeer de vastgelegde dependencies met `npm ci`. Start de app met `npm run dev`. Voor de browsertests is `npx playwright install --with-deps chromium` nodig.
+De gecombineerde release is lokaal gevalideerd met Node 22. Installeer de vastgelegde dependencies met `npm ci`. Start de app met `npm run dev`. Voor de browsertests is `npx playwright install --with-deps chromium` nodig.
 
 ```bash
 npm run simulate
@@ -130,3 +130,5 @@ BASELINE_SRC="$baseline/src" SIMULATION_JSON=/tmp/ontwerpprikkel-oud.json npm ru
 ### 8 december 2026
 
 Context en beperking zijn optioneel en afzonderlijk te wijzigen. Beide regels delen hun typografie. De woordenlijsten en de twaalf richtingen hebben meer dekking. Gerichte verversing gebruikt de volledige geldige lijst, met sessiegeschiedenis en gewogen verrassing. De service worker gebruikt cache v2.
+
+Next.js en de ontwikkeltooling zijn bijgewerkt. Alle 17 eerdere npm-auditbevindingen zijn opgelost. De geïnstalleerde PWA kan het manifest ook bij offline opstarten uit de cache lezen.
