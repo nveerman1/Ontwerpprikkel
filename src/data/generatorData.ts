@@ -1,3 +1,9 @@
+import {
+  extraAudiences,
+  extraProblems,
+  extraMarkets,
+  extraConstraints,
+} from "./expandedCatalog";
 import { CategoryItem } from "@/types/generator";
 import { protobotProductForms } from "@/data/protobotProductForms";
 
@@ -6,17 +12,39 @@ export const productForms: CategoryItem[] = [
     id: "pf-modulair-opbergsysteem",
     semanticTags: ["storage", "organization", "making"],
     text: "modulair opbergsysteem",
-    directions: ["schoolEnvironment", "makerSpace", "designProductionTrade"],
+    directions: [
+      "schoolEnvironment",
+      "makerSpace",
+      "designProductionTrade",
+      "classroomLayout",
+    ],
     typeCompatibility: ["product", "technicalDesign"],
-    constraintModes: ["fastPrototype", "recycledMaterial", "foldable"],
+    constraintModes: [
+      "fastPrototype",
+      "recycledMaterial",
+      "foldable",
+      "assembly",
+      "maintenance",
+      "compact",
+    ],
   },
   {
     id: "pf-schermvrij-planning",
     semanticTags: ["organization", "communication", "school"],
     text: "schermvrij planningsbord",
-    directions: ["schoolEnvironment", "digitalMediaEntertainment"],
+    directions: [
+      "schoolEnvironment",
+      "digitalMediaEntertainment",
+      "classroomLayout",
+    ],
     typeCompatibility: ["product", "system"],
-    constraintModes: ["withoutApp", "withoutPower", "mechanical"],
+    constraintModes: [
+      "withoutApp",
+      "withoutPower",
+      "mechanical",
+      "inclusive",
+      "sharedUse",
+    ],
   },
   {
     id: "pf-mechanisch-sorteren",
@@ -32,7 +60,12 @@ export const productForms: CategoryItem[] = [
     text: "compact rustmeubel",
     directions: ["schoolEnvironment", "humanHealth", "livingWorkTraffic"],
     typeCompatibility: ["space", "product"],
-    constraintModes: ["foldable", "fastPrototype"],
+    constraintModes: [
+      "foldable",
+      "fastPrototype",
+      "materialChoice",
+      "multifunction",
+    ],
   },
   {
     id: "pf-fietsparkeerhulp",
@@ -40,7 +73,13 @@ export const productForms: CategoryItem[] = [
     text: "fietsparkeerhulp",
     directions: ["bikeStorage", "livingWorkTraffic"],
     typeCompatibility: ["product", "technicalDesign"],
-    constraintModes: ["scaleModelSafe", "mechanical", "maxTenEuro"],
+    constraintModes: [
+      "scaleModelSafe",
+      "mechanical",
+      "maxTenEuro",
+      "assembly",
+      "sharedUse",
+    ],
   },
   {
     id: "pf-mini-kas",
@@ -48,7 +87,13 @@ export const productForms: CategoryItem[] = [
     text: "mini-kas voor in de klas",
     directions: ["schoolEnvironment", "foodNature", "highTechScience"],
     typeCompatibility: ["product", "researchIdea"],
-    constraintModes: ["fastPrototype", "recycledMaterial", "scaleModelSafe"],
+    constraintModes: [
+      "fastPrototype",
+      "recycledMaterial",
+      "scaleModelSafe",
+      "maintenance",
+      "materialChoice",
+    ],
   },
   {
     id: "pf-veiligheidsindicator",
@@ -56,7 +101,12 @@ export const productForms: CategoryItem[] = [
     text: "veiligheidsindicator",
     directions: ["humanHealth", "energyWaterSafety", "livingWorkTraffic"],
     typeCompatibility: ["technicalDesign", "system"],
-    constraintModes: ["mechanical", "withoutApp", "waterResistant"],
+    constraintModes: [
+      "mechanical",
+      "withoutApp",
+      "waterResistant",
+      "inclusive",
+    ],
   },
   {
     id: "pf-watercoach",
@@ -72,7 +122,12 @@ export const productForms: CategoryItem[] = [
     text: "herbruikbare festivalmodule",
     directions: ["designProductionTrade", "digitalMediaEntertainment"],
     typeCompatibility: ["space", "system"],
-    constraintModes: ["recycledMaterial", "foldable"],
+    constraintModes: [
+      "recycledMaterial",
+      "foldable",
+      "multifunction",
+      "assembly",
+    ],
   },
   {
     id: "pf-bewegingschallenge",
@@ -88,13 +143,13 @@ export const productForms: CategoryItem[] = [
     text: "ergonomische tilhulp",
     directions: ["humanHealth", "designProductionTrade"],
     typeCompatibility: ["product"],
-    constraintModes: ["mechanical", "scaleModelSafe"],
+    constraintModes: ["mechanical", "scaleModelSafe", "inclusive", "sharedUse"],
   },
   {
     id: "pf-waterlek-indicator",
     semanticTags: ["water", "safety"],
     text: "waterlek-indicator",
-    directions: ["energyWaterSafety", "livingWorkTraffic"],
+    directions: ["energyWaterSafety", "livingWorkTraffic", "makerSpace"],
     typeCompatibility: ["product"],
     constraintModes: ["withoutApp", "withoutPower", "waterResistant"],
   },
@@ -120,7 +175,13 @@ export const productForms: CategoryItem[] = [
     text: "demontabele productverpakking",
     directions: ["designProductionTrade", "foodNature"],
     typeCompatibility: ["product"],
-    constraintModes: ["recycledMaterial", "maxTenEuro"],
+    constraintModes: [
+      "recycledMaterial",
+      "maxTenEuro",
+      "assembly",
+      "materialChoice",
+      "compact",
+    ],
   },
   {
     id: "pf-schermvrije-stemmodule",
@@ -134,9 +195,15 @@ export const productForms: CategoryItem[] = [
     id: "pf-compacte-gereedschapsorganizer",
     semanticTags: ["storage", "organization", "making"],
     text: "compacte gereedschapsorganizer",
-    directions: ["makerSpace", "designProductionTrade"],
+    directions: ["makerSpace", "designProductionTrade", "bikeStorage"],
     typeCompatibility: ["product"],
-    constraintModes: ["fastPrototype", "recycledMaterial", "foldable"],
+    constraintModes: [
+      "fastPrototype",
+      "recycledMaterial",
+      "foldable",
+      "compact",
+      "multifunction",
+    ],
   },
   {
     id: "pf-meetobject-temperatuurverschil",
@@ -210,7 +277,12 @@ export const productForms: CategoryItem[] = [
     id: "pf-testresultaten-vergelijkingssysteem",
     semanticTags: ["measurement", "science", "making"],
     text: "testresultaten-vergelijkingssysteem",
-    directions: ["highTechScience", "makerSpace"],
+    directions: [
+      "highTechScience",
+      "makerSpace",
+      "classroomLayout",
+      "digitalMediaEntertainment",
+    ],
     typeCompatibility: ["system", "researchIdea"],
     constraintModes: ["scaleModelSafe"],
   },
@@ -248,7 +320,12 @@ export const productForms: CategoryItem[] = [
       "designProductionTrade",
     ],
     typeCompatibility: ["space"],
-    constraintModes: ["foldable", "fastPrototype"],
+    constraintModes: [
+      "foldable",
+      "fastPrototype",
+      "multifunction",
+      "sharedUse",
+    ],
   },
   {
     id: "pf-compacte-thuiswerkplek",
@@ -310,7 +387,12 @@ export const productForms: CategoryItem[] = [
     id: "pf-houding-feedbackmechanisme",
     semanticTags: ["health", "measurement", "movement"],
     text: "houding-feedbackmechanisme",
-    directions: ["humanHealth", "highTechScience"],
+    directions: [
+      "humanHealth",
+      "highTechScience",
+      "classroomLayout",
+      "bikeStorage",
+    ],
     typeCompatibility: ["technicalDesign"],
     constraintModes: ["mechanical", "withoutApp"],
   },
@@ -328,7 +410,12 @@ export const productForms: CategoryItem[] = [
     text: "modulair assemblagesysteem",
     directions: ["designProductionTrade", "makerSpace"],
     typeCompatibility: ["technicalDesign", "system"],
-    constraintModes: ["recycledMaterial", "mechanical"],
+    constraintModes: [
+      "recycledMaterial",
+      "mechanical",
+      "assembly",
+      "maintenance",
+    ],
   },
   {
     id: "pf-schaalmodeltestbank",
@@ -344,7 +431,7 @@ export const productForms: CategoryItem[] = [
     text: "materiaalsterkte-testmodule",
     directions: ["highTechScience", "designProductionTrade"],
     typeCompatibility: ["technicalDesign", "researchIdea"],
-    constraintModes: ["scaleModelSafe", "recycledMaterial"],
+    constraintModes: ["scaleModelSafe", "recycledMaterial", "materialChoice"],
   },
   {
     id: "pf-werkhouding-meetopstelling",
@@ -352,7 +439,7 @@ export const productForms: CategoryItem[] = [
     text: "meetopstelling voor betere werkhouding",
     directions: ["humanHealth", "classroomLayout"],
     typeCompatibility: ["researchIdea"],
-    constraintModes: ["withoutApp", "scaleModelSafe"],
+    constraintModes: ["withoutApp", "scaleModelSafe", "inclusive"],
   },
   {
     id: "pf-waterbesparing-testopstelling",
@@ -374,7 +461,12 @@ export const productForms: CategoryItem[] = [
     id: "pf-loopstromen-meetmethode",
     semanticTags: ["mobility", "measurement"],
     text: "meetmethode voor loopstromen",
-    directions: ["livingWorkTraffic", "schoolEnvironment"],
+    directions: [
+      "livingWorkTraffic",
+      "schoolEnvironment",
+      "bikeStorage",
+      "breakAndCafeteria",
+    ],
     typeCompatibility: ["researchIdea", "system"],
     constraintModes: ["withoutApp", "fastPrototype"],
   },
@@ -406,7 +498,12 @@ export const productForms: CategoryItem[] = [
     id: "pf-geluid-concentratie-meting",
     semanticTags: ["health", "measurement", "school"],
     text: "meting van geluid en concentratie",
-    directions: ["humanHealth", "schoolEnvironment", "classroomLayout"],
+    directions: [
+      "humanHealth",
+      "schoolEnvironment",
+      "classroomLayout",
+      "digitalMediaEntertainment",
+    ],
     typeCompatibility: ["researchIdea"],
     constraintModes: ["withoutApp", "fastPrototype"],
   },
@@ -474,6 +571,7 @@ export const audiences: CategoryItem[] = [
     text: "buurtbewoners bij wateroverlast",
     directions: ["energyWaterSafety", "livingWorkTraffic"],
   },
+  ...extraAudiences,
 ];
 
 export const problems: CategoryItem[] = [
@@ -537,6 +635,7 @@ export const problems: CategoryItem[] = [
     text: "onveiligheid bij slecht zicht",
     directions: ["livingWorkTraffic", "energyWaterSafety", "humanHealth"],
   },
+  ...extraProblems,
 ];
 
 export const markets: CategoryItem[] = [
@@ -615,13 +714,20 @@ export const markets: CategoryItem[] = [
     text: "een buurt met wateroverlast",
     directions: ["energyWaterSafety", "livingWorkTraffic"],
   },
+  ...extraMarkets,
 ];
 
 export const constraints: CategoryItem[] = [
   {
     id: "co-zonder-app",
     text: "zonder app te gebruiken",
-    directions: ["schoolEnvironment", "digitalMediaEntertainment"],
+    directions: [
+      "schoolEnvironment",
+      "digitalMediaEntertainment",
+      "bikeStorage",
+      "breakAndCafeteria",
+      "foodNature",
+    ],
     constraintModes: ["withoutApp"],
   },
   {
@@ -633,7 +739,13 @@ export const constraints: CategoryItem[] = [
   {
     id: "co-restmateriaal",
     text: "gemaakt van restmateriaal",
-    directions: ["makerSpace", "designProductionTrade"],
+    directions: [
+      "makerSpace",
+      "designProductionTrade",
+      "breakAndCafeteria",
+      "foodNature",
+      "digitalMediaEntertainment",
+    ],
     constraintModes: ["recycledMaterial"],
   },
   {
@@ -657,7 +769,12 @@ export const constraints: CategoryItem[] = [
   {
     id: "co-waterbestendig",
     text: "waterbestendig",
-    directions: ["energyWaterSafety", "livingWorkTraffic", "humanHealth"],
+    directions: [
+      "energyWaterSafety",
+      "livingWorkTraffic",
+      "humanHealth",
+      "foodNature",
+    ],
     constraintModes: ["waterResistant"],
   },
   {
@@ -675,9 +792,15 @@ export const constraints: CategoryItem[] = [
   {
     id: "co-schaalmodel",
     text: "veilig te testen met een schaalmodel",
-    directions: ["makerSpace", "highTechScience", "schoolEnvironment"],
+    directions: [
+      "makerSpace",
+      "highTechScience",
+      "schoolEnvironment",
+      "bikeStorage",
+    ],
     constraintModes: ["scaleModelSafe"],
   },
+  ...extraConstraints,
 ];
 
 export const technologies: CategoryItem[] = [

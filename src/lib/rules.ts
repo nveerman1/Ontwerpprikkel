@@ -33,23 +33,27 @@ export const isCompatibleCombination = (
 ) => {
   const productForm = segments.productForm;
 
-  if (!productForm) return true;
-
   if (
     constraintMode === "withoutPower" &&
+    productForm &&
     (/\bsensor(?!lo)/i.test(productForm.text) ||
       /\bapp\b/i.test(productForm.text))
   ) {
     return false;
   }
 
-  if (constraintMode === "withoutApp" && /\bapp\b/i.test(productForm.text)) {
+  if (
+    constraintMode === "withoutApp" &&
+    productForm &&
+    /\bapp\b/i.test(productForm.text)
+  ) {
     return false;
   }
 
   if (
     constraintMode === "waterResistant" &&
     segments.market &&
+    !hasTag(segments.market, "wetEnvironment") &&
     ![
       "ma-wateroverlast",
       "ma-station",
@@ -63,6 +67,7 @@ export const isCompatibleCombination = (
 
   if (
     constraintMode === "scaleModelSafe" &&
+    productForm &&
     hasTag(productForm, "nonSpatial")
   ) {
     return false;

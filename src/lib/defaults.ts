@@ -1,8 +1,8 @@
 import { GeneratorInput } from "@/types/generator";
 export const defaultInput: GeneratorInput = {
   type: "product",
-  contextEnabled: true,
-  constraintEnabled: true,
+  contextEnabled: false,
+  constraintEnabled: false,
   surpriseLevel: "balanced",
 };
 export const GENERATION_FAILURE =

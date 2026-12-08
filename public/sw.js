@@ -1,7 +1,7 @@
 /* global self, caches, fetch, URL */
 
 const CACHE_PREFIX = "ontwerpprikkel-app-";
-const CACHE_VERSION = `${CACHE_PREFIX}v1`;
+const CACHE_VERSION = `${CACHE_PREFIX}v2`;
 const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
@@ -19,6 +19,7 @@ const STATIC_ASSET_PATTERN =
 const isSameOrigin = (url) => url.origin === self.location.origin;
 
 const isStaticAsset = (url) =>
+  url.pathname === "/manifest.webmanifest" ||
   url.pathname.startsWith("/_next/static/") ||
   STATIC_ASSET_PATTERN.test(url.pathname);
 

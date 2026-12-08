@@ -17,7 +17,14 @@ export type ConstraintMode =
   | "maxTenEuro"
   | "waterResistant"
   | "foldable"
-  | "scaleModelSafe";
+  | "scaleModelSafe"
+  | "inclusive"
+  | "compact"
+  | "assembly"
+  | "materialChoice"
+  | "multifunction"
+  | "maintenance"
+  | "sharedUse";
 
 export type Direction =
   | "schoolEnvironment"

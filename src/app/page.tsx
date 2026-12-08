@@ -9,14 +9,15 @@ import Toast from "@/components/Toast";
 import { constraintOptions } from "@/data/constraints";
 import { directionGroupLabel, directionOptions } from "@/data/directions";
 import { defaultWorkformId, workforms } from "@/data/workforms";
-import { generateIdea, refreshIdeaSegment } from "@/lib/generator";
+import { emptyHistory, recordShown } from "@/lib/generationHistory";
+import {
+  changeOptional,
+  generateIdea,
+  refreshIdeaSegment,
+} from "@/lib/generator";
 import { improveIdea } from "@/lib/improveIdea";
 import { defaultInput, GENERATION_FAILURE } from "@/lib/defaults";
-import {
-  formatIdeaText,
-  formatIdeaSentence,
-  ideaSignature,
-} from "@/lib/formatIdea";
+import { formatIdeaText } from "@/lib/formatIdea";
 import { copyText } from "@/lib/copy";
 import { loadSavedIdeas, persistSavedIdeas } from "@/lib/storage";
 import {
@@ -57,7 +58,14 @@ export default function Home() {
   const [lockedSegments, setLockedSegments] = useState<
     Partial<Record<IdeaSegmentKey, boolean>>
   >({});
-  const [recentSignatures, setRecentSignatures] = useState<string[]>([]);
+  const history = useRef(emptyHistory());
+  const shown = useRef<Idea | null>(null);
+  const displayIdea = (next: Idea) => {
+    if (shown.current === next) return;
+    history.current = recordShown(history.current, next, shown.current);
+    shown.current = next;
+    setCurrentIdea(next);
+  };
   const [selectedWorkformId, setSelectedWorkformId] =
     useState(defaultWorkformId);
   const [savedIdeas, setSavedIdeas] = useState<SavedIdea[]>([]);
@@ -72,9 +80,9 @@ export default function Home() {
   // server and client. Deferring to useEffect avoids the hydration
   // mismatch. React 18+ batches these setState calls automatically.
   useEffect(() => {
+    if (shown.current) return;
     const initialIdea = generateIdea(defaultInput, {}, null, []);
-    setCurrentIdea(initialIdea); // eslint-disable-line react-hooks/set-state-in-effect -- one-time client init for SSR-unsafe values
-    setRecentSignatures(initialIdea ? [initialIdea.signature] : []);
+    if (initialIdea) displayIdea(initialIdea);
     setSavedIdeas(loadSavedIdeas());
   }, []);
 
@@ -123,17 +131,20 @@ export default function Home() {
   const regenerate = (
     customInput = input,
     customLocks = lockedSegments,
-    baseIdea = currentIdea,
-    recent = recentSignatures,
+    baseIdea = shown.current,
   ) => {
-    const nextIdea = generateIdea(customInput, customLocks, baseIdea, recent);
+    const nextIdea = generateIdea(
+      customInput,
+      customLocks,
+      baseIdea,
+      history.current,
+    );
     setGenerationError(!nextIdea);
     if (!nextIdea) {
       setFallbackCopyText("");
       return;
     }
-    setCurrentIdea(nextIdea);
-    setRecentSignatures((prev) => [nextIdea.signature, ...prev].slice(0, 10));
+    displayIdea(nextIdea);
     setFallbackCopyText("");
   };
 
@@ -141,25 +152,29 @@ export default function Home() {
     key: "contextEnabled" | "constraintEnabled",
     enabled: boolean,
   ) => {
-    const nextInput = { ...input, [key]: enabled };
+    const base = shown.current;
+    if (!base) return;
     const segmentKey = key === "contextEnabled" ? "market" : "constraint";
-    const nextLocks = { ...lockedSegments, [segmentKey]: false };
-    setInput(nextInput);
-    setLockedSegments(nextLocks);
+    const next = changeOptional(
+      segmentKey,
+      enabled,
+      input,
+      base,
+      lockedSegments,
+      history.current,
+    );
+    if (!next) {
+      showToast(
+        lockedSegments[segmentKey]
+          ? "Ontgrendel dit onderdeel eerst."
+          : "Geen passende wijziging mogelijk met deze filters. De uitdaging is behouden.",
+      );
+      return;
+    }
+    setInput(next.input);
+    displayIdea(next);
     setFallbackCopyText("");
-    if (!enabled && currentIdea) {
-      setGenerationError(false);
-      const segments = { ...currentIdea.segments };
-      delete segments[segmentKey];
-      setCurrentIdea({
-        ...currentIdea,
-        input: nextInput,
-        segments,
-        sentence: formatIdeaSentence(segments),
-        signature: ideaSignature(segments),
-        improvements: undefined,
-      });
-    } else regenerate(nextInput, nextLocks);
+    setGenerationError(false);
   };
 
   const handleNewChallenge = () => {
@@ -167,16 +182,21 @@ export default function Home() {
   };
 
   const handleRefreshSegment = (key: IdeaSegmentKey) => {
-    if (!currentIdea) return;
-    const next = refreshIdeaSegment(key, input, currentIdea, lockedSegments);
+    if (!shown.current) return;
+    const next = refreshIdeaSegment(
+      key,
+      input,
+      shown.current,
+      lockedSegments,
+      history.current,
+    );
     if (!next) {
-      showToast(GENERATION_FAILURE);
+      showToast("Geen ander passend onderdeel beschikbaar met deze filters.");
       return;
     }
     setGenerationError(false);
     setFallbackCopyText("");
-    setCurrentIdea(next);
-    setRecentSignatures((prev) => [next.signature, ...prev].slice(0, 10));
+    displayIdea(next);
   };
 
   const handleToggleLock = (key: IdeaSegmentKey) => {
@@ -191,13 +211,14 @@ export default function Home() {
   const handleResetFilters = () => {
     setInput(defaultInput);
     setLockedSegments({});
-    regenerate(defaultInput, {}, null, recentSignatures);
+    regenerate(defaultInput, {});
     showToast("Filters zijn gereset");
   };
 
   const handleImprove = (action: (typeof improvementOptions)[number]) => {
     if (!currentIdea) return;
     const next = improveIdea(currentIdea, action);
+    shown.current = next;
     setCurrentIdea(next);
     showToast(`Verbeterd: ${action}`);
   };
@@ -246,15 +267,16 @@ export default function Home() {
   };
 
   const handleUseSaved = (idea: SavedIdea) => {
-    setCurrentIdea(idea);
-    setGenerationError(false);
-    setFallbackCopyText("");
-    setInput({
+    const restoredInput = {
       ...defaultInput,
       ...idea.input,
       contextEnabled: !!idea.segments.market,
       constraintEnabled: !!idea.segments.constraint,
-    });
+    };
+    displayIdea({ ...idea, input: restoredInput });
+    setGenerationError(false);
+    setFallbackCopyText("");
+    setInput(restoredInput);
     setLockedSegments({});
     setSelectedWorkformId(idea.selectedWorkformId ?? defaultWorkformId);
     setSavedDrawerOpen(false);
@@ -277,8 +299,8 @@ export default function Home() {
         type={input.type ?? "product"}
         direction={input.direction ?? ""}
         constraintMode={input.constraintMode ?? "random"}
-        contextEnabled={input.contextEnabled !== false}
-        constraintEnabled={input.constraintEnabled !== false}
+        contextEnabled={!!input.contextEnabled}
+        constraintEnabled={!!input.constraintEnabled}
         surpriseLevel={input.surpriseLevel ?? "balanced"}
         onContextChange={(enabled) =>
           handleOptionalChange("contextEnabled", enabled)

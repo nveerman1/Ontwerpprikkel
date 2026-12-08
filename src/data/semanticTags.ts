@@ -1,35 +1,36 @@
-export type SemanticTag =
-  | "school"
-  | "children"
-  | "learning"
-  | "play"
-  | "sports"
-  | "movement"
-  | "health"
-  | "accessibility"
-  | "food"
-  | "waste"
-  | "sustainability"
-  | "nature"
-  | "water"
-  | "energy"
-  | "safety"
-  | "mobility"
-  | "traffic"
-  | "storage"
-  | "organization"
-  | "communication"
-  | "social"
-  | "privacy"
-  | "digital"
-  | "making"
-  | "materials"
-  | "measurement"
-  | "science"
-  | "outdoor"
-  | "indoor";
+export const semanticTags = [
+  "school",
+  "children",
+  "learning",
+  "play",
+  "sports",
+  "movement",
+  "health",
+  "accessibility",
+  "food",
+  "waste",
+  "sustainability",
+  "nature",
+  "water",
+  "energy",
+  "safety",
+  "mobility",
+  "traffic",
+  "storage",
+  "organization",
+  "communication",
+  "social",
+  "privacy",
+  "digital",
+  "making",
+  "materials",
+  "measurement",
+  "science",
+  "outdoor",
+  "indoor",
+] as const;
+export type SemanticTag = (typeof semanticTags)[number];
 
-// Explicit enrichment of common imported product forms. Unknown seeds stay neutral.
 export const protobotSemanticTags: Record<string, SemanticTag[]> = {
   voetbal: ["sports", "movement", "play"],
   bed: ["health", "indoor"],
@@ -217,4 +218,53 @@ export const protobotSemanticTags: Record<string, SemanticTag[]> = {
   karaokemachine: ["digital", "social"],
   helm: ["safety", "accessibility"],
   slot: ["safety", "accessibility"],
+  ketting: ["materials", "making"],
+  ring: ["materials", "making"],
+  nagellak: ["materials", "making"],
+  kapsel: ["materials", "making"],
+  tatoeage: ["materials", "making"],
+  muziekinstrument: ["communication", "play"],
+  xylofoon: ["communication", "play"],
+  boombox: ["communication", "play"],
+  "geld-overmaken": ["digital", "organization"],
+  "aandelenkoersen-checken": ["digital", "organization"],
+  bankrekening: ["digital", "organization"],
+  geldautomaat: ["digital", "organization"],
+  "boodschappen-doen": ["food", "organization"],
+  verkoopautomaat: ["food", "organization"],
+  "sportuitslagen-vinden": ["sports", "digital"],
+  fitnesstracker: ["sports", "digital"],
+  tijdschrift: ["communication", "learning"],
+  lettertype: ["communication", "learning"],
+  trouwjurk: ["materials", "social"],
+  kerstversiering: ["materials", "social"],
+  spiegel: ["indoor", "health"],
+  "openbaar-toilet": ["indoor", "health"],
+  stomerijservice: ["materials", "sustainability"],
+  grafsteen: ["communication", "social"],
+  standbeeld: ["communication", "social"],
+  contract: ["communication", "social"],
+  "nieuwe-baan-vinden": ["communication", "social"],
+  rotje: ["energy", "safety"],
+  fontein: ["water", "outdoor"],
+  rok: ["materials", "movement"],
+  broek: ["materials", "movement"],
+  sok: ["materials", "movement"],
+  paspoort: ["mobility", "privacy"],
+  munt: ["materials", "organization"],
+  hoed: ["outdoor", "health"],
+  sjaal: ["outdoor", "health"],
+  handschoen: ["outdoor", "health"],
+  laars: ["outdoor", "health"],
+  platenspeler: ["play", "energy"],
+  discobal: ["play", "energy"],
+  onderbroek: ["health", "materials"],
+  ademverfrisser: ["health", "materials"],
+  badjas: ["health", "materials"],
+  servet: ["food", "materials"],
+  wijnglas: ["food", "materials"],
+  vaas: ["nature", "indoor"],
+  winkelwagen: ["mobility", "storage"],
+  huis: ["indoor", "privacy"],
+  elastiek: ["materials", "making"],
 };
