@@ -16,6 +16,13 @@ export const constraintOptions: ConstraintOption[] = [
   { value: "waterResistant", label: "Waterbestendig" },
   { value: "foldable", label: "Inklapbaar/verplaatsbaar" },
   { value: "scaleModelSafe", label: "Veilig te testen met schaalmodel" },
+  { value: "inclusive", label: "Toegankelijk gebruik" },
+  { value: "compact", label: "Compact formaat" },
+  { value: "assembly", label: "Constructie en montage" },
+  { value: "materialChoice", label: "Materiaalkeuze" },
+  { value: "multifunction", label: "Meerdere functies" },
+  { value: "maintenance", label: "Onderhoud en levensduur" },
+  { value: "sharedUse", label: "Gedeeld gebruik" },
 ];
 
 export const constraintLabel = (value: ConstraintMode) =>

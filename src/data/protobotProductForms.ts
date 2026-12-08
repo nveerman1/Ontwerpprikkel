@@ -28,7 +28,7 @@ const sourceItems: ProductFormSeed[] = [
     "bed",
     ["livingWorkTraffic", "humanHealth"],
     product,
-    ["fastPrototype", "foldable"],
+    ["fastPrototype", "foldable", "materialChoice", "multifunction"],
   ],
   [
     "yogamat",
@@ -42,7 +42,7 @@ const sourceItems: ProductFormSeed[] = [
     "kalender",
     ["schoolEnvironment", "livingWorkTraffic"],
     product,
-    ["withoutApp", "fastPrototype"],
+    ["withoutApp", "fastPrototype", "compact", "multifunction"],
   ],
   [
     "lippenstift",
@@ -63,14 +63,21 @@ const sourceItems: ProductFormSeed[] = [
     "bordspel",
     ["digitalMediaEntertainment", "schoolEnvironment"],
     product,
-    ["withoutApp", "fastPrototype"],
+    [
+      "withoutApp",
+      "fastPrototype",
+      "inclusive",
+      "assembly",
+      "multifunction",
+      "sharedUse",
+    ],
   ],
   [
     "schoen",
     "schoen",
     ["humanHealth", "designProductionTrade"],
     product,
-    ["recycledMaterial", "maxTenEuro"],
+    ["recycledMaterial", "maxTenEuro", "materialChoice"],
   ],
   [
     "boot",
@@ -133,7 +140,7 @@ const sourceItems: ProductFormSeed[] = [
     "muziekinstrument",
     ["digitalMediaEntertainment", "makerSpace"],
     product,
-    ["fastPrototype", "recycledMaterial"],
+    ["fastPrototype", "recycledMaterial", "sharedUse"],
   ],
   [
     "vogelhuisje",
@@ -147,7 +154,7 @@ const sourceItems: ProductFormSeed[] = [
     "handtas",
     ["designProductionTrade", "livingWorkTraffic"],
     product,
-    ["recycledMaterial", "foldable"],
+    ["recycledMaterial", "foldable", "multifunction"],
   ],
   [
     "camera",
@@ -189,7 +196,7 @@ const sourceItems: ProductFormSeed[] = [
     "vork",
     ["breakAndCafeteria", "designProductionTrade"],
     product,
-    ["maxTenEuro", "recycledMaterial"],
+    ["maxTenEuro", "recycledMaterial", "inclusive"],
   ],
   [
     "voertuig",
@@ -210,7 +217,7 @@ const sourceItems: ProductFormSeed[] = [
     "boek",
     ["schoolEnvironment", "digitalMediaEntertainment"],
     product,
-    ["recycledMaterial", "withoutPower"],
+    ["recycledMaterial", "withoutPower", "inclusive"],
   ],
   [
     "kookboek",
@@ -294,7 +301,7 @@ const sourceItems: ProductFormSeed[] = [
     "kaart",
     ["livingWorkTraffic", "schoolEnvironment"],
     product,
-    ["withoutApp", "fastPrototype"],
+    ["withoutApp", "fastPrototype", "inclusive", "sharedUse"],
   ],
   [
     "hengel",
@@ -322,14 +329,20 @@ const sourceItems: ProductFormSeed[] = [
     "koffiezetapparaat",
     ["breakAndCafeteria", "livingWorkTraffic"],
     productTechnical,
-    ["scaleModelSafe", "maxTenEuro"],
+    ["scaleModelSafe", "maxTenEuro", "maintenance"],
   ],
   [
     "lamp",
     "lamp",
     ["livingWorkTraffic", "energyWaterSafety"],
     productTechnical,
-    ["scaleModelSafe", "recycledMaterial"],
+    [
+      "scaleModelSafe",
+      "recycledMaterial",
+      "assembly",
+      "multifunction",
+      "maintenance",
+    ],
   ],
   [
     "prullenbak",
@@ -413,7 +426,7 @@ const sourceItems: ProductFormSeed[] = [
     "koffer",
     ["livingWorkTraffic", "designProductionTrade"],
     product,
-    ["foldable", "recycledMaterial"],
+    ["foldable", "recycledMaterial", "compact"],
   ],
   [
     "loopband",
@@ -469,7 +482,7 @@ const sourceItems: ProductFormSeed[] = [
     "bril",
     ["humanHealth", "highTechScience"],
     productTechnical,
-    ["scaleModelSafe", "maxTenEuro"],
+    ["scaleModelSafe", "maxTenEuro", "inclusive"],
   ],
   [
     "waterkoeler",
@@ -511,7 +524,7 @@ const sourceItems: ProductFormSeed[] = [
     "tent",
     ["livingWorkTraffic", "foodNature"],
     product,
-    ["foldable", "waterResistant"],
+    ["foldable", "waterResistant", "assembly", "multifunction"],
   ],
   [
     "skateboard",
@@ -525,7 +538,7 @@ const sourceItems: ProductFormSeed[] = [
     "schep",
     ["foodNature", "makerSpace"],
     product,
-    ["mechanical", "maxTenEuro"],
+    ["mechanical", "maxTenEuro", "maintenance"],
   ],
   [
     "theepot",
@@ -574,7 +587,7 @@ const sourceItems: ProductFormSeed[] = [
     "pop",
     ["schoolEnvironment", "humanHealth"],
     product,
-    ["fastPrototype", "maxTenEuro"],
+    ["fastPrototype", "maxTenEuro", "materialChoice"],
   ],
   [
     "baby-dragen",
@@ -630,7 +643,7 @@ const sourceItems: ProductFormSeed[] = [
     "microfoon",
     ["digitalMediaEntertainment", "highTechScience"],
     productTechnical,
-    ["scaleModelSafe", "fastPrototype"],
+    ["scaleModelSafe", "fastPrototype", "sharedUse"],
   ],
   [
     "route-vinden",
@@ -672,7 +685,7 @@ const sourceItems: ProductFormSeed[] = [
     "hamer",
     ["makerSpace", "designProductionTrade"],
     productTechnical,
-    ["mechanical", "maxTenEuro"],
+    ["mechanical", "maxTenEuro", "assembly"],
   ],
   [
     "potlood",
@@ -721,7 +734,7 @@ const sourceItems: ProductFormSeed[] = [
     "waterfles",
     ["humanHealth", "energyWaterSafety"],
     product,
-    ["waterResistant", "maxTenEuro"],
+    ["waterResistant", "maxTenEuro", "inclusive", "compact"],
   ],
   [
     "fontein",
@@ -735,7 +748,7 @@ const sourceItems: ProductFormSeed[] = [
     "schommel",
     ["schoolEnvironment", "humanHealth"],
     productTechnical,
-    ["mechanical", "scaleModelSafe"],
+    ["mechanical", "scaleModelSafe", "sharedUse"],
   ],
   [
     "dessert",
@@ -749,14 +762,14 @@ const sourceItems: ProductFormSeed[] = [
     "rok",
     ["designProductionTrade", "humanHealth"],
     product,
-    ["foldable", "recycledMaterial"],
+    ["foldable", "recycledMaterial", "materialChoice"],
   ],
   [
     "lepel",
     "lepel",
     ["breakAndCafeteria", "designProductionTrade"],
     product,
-    ["maxTenEuro", "recycledMaterial"],
+    ["maxTenEuro", "recycledMaterial", "inclusive"],
   ],
   [
     "mes",
@@ -812,14 +825,14 @@ const sourceItems: ProductFormSeed[] = [
     "hoed",
     ["humanHealth", "designProductionTrade"],
     product,
-    ["foldable", "recycledMaterial"],
+    ["foldable", "recycledMaterial", "materialChoice"],
   ],
   [
     "telefoon",
     "telefoon",
     ["digitalMediaEntertainment", "livingWorkTraffic"],
     productTechnical,
-    ["scaleModelSafe"],
+    ["scaleModelSafe", "inclusive"],
   ],
   [
     "platenspeler",
@@ -833,7 +846,7 @@ const sourceItems: ProductFormSeed[] = [
     "puzzel",
     ["schoolEnvironment", "digitalMediaEntertainment"],
     product,
-    ["withoutApp", "fastPrototype"],
+    ["withoutApp", "fastPrototype", "materialChoice", "sharedUse"],
   ],
   [
     "kaars",
@@ -994,7 +1007,7 @@ const sourceItems: ProductFormSeed[] = [
     "gieter",
     ["foodNature", "energyWaterSafety"],
     product,
-    ["waterResistant", "maxTenEuro"],
+    ["waterResistant", "maxTenEuro", "assembly"],
   ],
   [
     "paperclip",
@@ -1043,7 +1056,7 @@ const sourceItems: ProductFormSeed[] = [
     "broodrooster",
     ["breakAndCafeteria", "livingWorkTraffic"],
     productTechnical,
-    ["scaleModelSafe", "mechanical"],
+    ["scaleModelSafe", "mechanical", "assembly", "maintenance"],
   ],
   [
     "sok",
@@ -1057,7 +1070,7 @@ const sourceItems: ProductFormSeed[] = [
     "fiets",
     ["bikeStorage", "livingWorkTraffic"],
     productTechnical,
-    ["mechanical", "waterResistant"],
+    ["mechanical", "waterResistant", "assembly", "maintenance"],
   ],
   [
     "diploma",
@@ -1106,7 +1119,7 @@ const sourceItems: ProductFormSeed[] = [
     "helm",
     ["humanHealth", "bikeStorage"],
     productTechnical,
-    ["scaleModelSafe", "waterResistant"],
+    ["scaleModelSafe", "waterResistant", "inclusive"],
   ],
   [
     "schroevendraaier",
@@ -1120,7 +1133,7 @@ const sourceItems: ProductFormSeed[] = [
     "portemonnee",
     ["designProductionTrade", "livingWorkTraffic"],
     product,
-    ["foldable", "maxTenEuro"],
+    ["foldable", "maxTenEuro", "compact"],
   ],
   [
     "broodje",
@@ -1141,7 +1154,7 @@ const sourceItems: ProductFormSeed[] = [
     "servet",
     ["breakAndCafeteria", "designProductionTrade"],
     product,
-    ["recycledMaterial", "maxTenEuro"],
+    ["recycledMaterial", "maxTenEuro", "materialChoice"],
   ],
   [
     "kajak",
@@ -1162,7 +1175,7 @@ const sourceItems: ProductFormSeed[] = [
     "sleutelhanger",
     ["designProductionTrade", "livingWorkTraffic"],
     product,
-    ["maxTenEuro", "recycledMaterial"],
+    ["maxTenEuro", "recycledMaterial", "compact"],
   ],
   [
     "laptop",
@@ -1183,7 +1196,7 @@ const sourceItems: ProductFormSeed[] = [
     "vaas",
     ["livingWorkTraffic", "designProductionTrade"],
     product,
-    ["recycledMaterial", "maxTenEuro"],
+    ["recycledMaterial", "maxTenEuro", "materialChoice"],
   ],
   [
     "kamerplant",
@@ -1302,7 +1315,7 @@ const sourceItems: ProductFormSeed[] = [
     "aktetas",
     ["designProductionTrade", "livingWorkTraffic"],
     product,
-    ["foldable", "recycledMaterial"],
+    ["foldable", "recycledMaterial", "materialChoice"],
   ],
   [
     "postzegel",
@@ -1337,7 +1350,7 @@ const sourceItems: ProductFormSeed[] = [
     "blender",
     ["breakAndCafeteria", "livingWorkTraffic"],
     productTechnical,
-    ["mechanical", "scaleModelSafe"],
+    ["mechanical", "scaleModelSafe", "maintenance"],
   ],
   [
     "vuilniswagen",
@@ -1422,7 +1435,7 @@ const sourceItems: ProductFormSeed[] = [
     "boor",
     ["makerSpace", "designProductionTrade"],
     productTechnical,
-    ["mechanical", "scaleModelSafe"],
+    ["mechanical", "scaleModelSafe", "maintenance"],
   ],
   [
     "middernachtsnack",
@@ -1506,7 +1519,13 @@ const sourceItems: ProductFormSeed[] = [
     "tas",
     ["designProductionTrade", "livingWorkTraffic"],
     product,
-    ["recycledMaterial", "foldable"],
+    [
+      "recycledMaterial",
+      "foldable",
+      "compact",
+      "materialChoice",
+      "multifunction",
+    ],
   ],
   [
     "broek",
@@ -1548,7 +1567,7 @@ const sourceItems: ProductFormSeed[] = [
     "zaklamp",
     ["energyWaterSafety", "livingWorkTraffic"],
     productTechnical,
-    ["waterResistant", "scaleModelSafe"],
+    ["waterResistant", "scaleModelSafe", "compact", "multifunction"],
   ],
   [
     "laars",
@@ -1597,7 +1616,7 @@ const sourceItems: ProductFormSeed[] = [
     "rolstoel",
     ["humanHealth", "livingWorkTraffic"],
     productTechnical,
-    ["mechanical", "scaleModelSafe"],
+    ["mechanical", "scaleModelSafe", "inclusive", "maintenance"],
   ],
   [
     "stethoscoop",

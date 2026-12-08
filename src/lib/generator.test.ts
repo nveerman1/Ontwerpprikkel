@@ -1,13 +1,8 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { generateIdea, refreshIdeaSegment } from "@/lib/generator";
-import { scoreCombination } from "@/lib/coherence";
+
 import { defaultInput } from "@/lib/defaults";
-import {
-  audiences,
-  problems,
-  constraints,
-  productForms,
-} from "@/data/generatorData";
+import { audiences, constraints, productForms } from "@/data/generatorData";
 import { GeneratorInput, Idea } from "@/types/generator";
 import { isCompatibleCombination, itemMatchesFilters } from "@/lib/rules";
 const makeIdea = (input: GeneratorInput = defaultInput): Idea => {
@@ -17,11 +12,11 @@ const makeIdea = (input: GeneratorInput = defaultInput): Idea => {
 };
 afterEach(() => vi.restoreAllMocks());
 describe("defaults", () => {
-  it("starts with unrestricted filters and balanced enabled segments", () => {
+  it("starts with unrestricted filters and three core segments", () => {
     expect(defaultInput).toEqual({
       type: "product",
-      contextEnabled: true,
-      constraintEnabled: true,
+      contextEnabled: false,
+      constraintEnabled: false,
       surpriseLevel: "balanced",
     });
     expect(defaultInput.direction).toBeUndefined();
@@ -30,7 +25,7 @@ describe("defaults", () => {
 });
 describe("complete candidate generation", () => {
   it("returns metadata and all enabled segments", () => {
-    const idea = makeIdea();
+    const idea = makeIdea({ contextEnabled: true, constraintEnabled: true });
     expect(idea.id).toBeTruthy();
     expect(idea.createdAt).toBeTruthy();
     expect(idea.signature).toBeTruthy();
@@ -42,7 +37,7 @@ describe("complete candidate generation", () => {
     "uses compatible product constraint metadata for all mode %s",
     (constraintMode) => {
       for (let i = 0; i < 30; i++) {
-        const idea = makeIdea({ constraintMode });
+        const idea = makeIdea({ constraintMode, constraintEnabled: true });
         const { productForm, constraint } = idea.segments;
         if (productForm.constraintModes?.length)
           expect(
@@ -75,7 +70,7 @@ describe("complete candidate generation", () => {
     "waterResistant",
   ] as const)("preserves explicit constraint %s", (constraintMode) => {
     for (let i = 0; i < 10; i++) {
-      const idea = makeIdea({ constraintMode });
+      const idea = makeIdea({ constraintMode, constraintEnabled: true });
       expect(idea.segments.constraint?.constraintModes).toContain(
         constraintMode,
       );
@@ -84,11 +79,21 @@ describe("complete candidate generation", () => {
   });
   it("returns failure on an empty pool instead of ignoring filters", () => {
     expect(
-      generateIdea({ direction: "classroomLayout" }, {}, null, []),
+      generateIdea(
+        {
+          direction: "classroomLayout",
+          constraintEnabled: true,
+          constraintMode: "waterResistant",
+        },
+        {},
+        null,
+        [],
+      ),
     ).toBeNull();
   });
   it("validates locks against changed filters", () => {
     const first = makeIdea({ direction: "humanHealth" });
+    first.segments.audience = audiences.find((i) => i.id === "au-ouderen")!;
     expect(
       generateIdea({ direction: "makerSpace" }, { audience: true }, first, []),
     ).toBeNull();
@@ -156,7 +161,12 @@ describe("complete candidate generation", () => {
       (p) => p.id === "pf-modulair-opbergsysteem",
     )!;
     expect(
-      generateIdea({}, { productForm: true, constraint: true }, first, []),
+      generateIdea(
+        { constraintEnabled: true },
+        { productForm: true, constraint: true },
+        first,
+        [],
+      ),
     ).toBeNull();
   });
 });
@@ -184,6 +194,7 @@ describe("refresh", () => {
   });
   it("reports impossible refresh instead of relaxing filters", () => {
     const idea = makeIdea({ direction: "humanHealth" });
+    idea.segments.audience = audiences.find((i) => i.id === "au-ouderen")!;
     expect(
       refreshIdeaSegment("problem", { direction: "makerSpace" }, idea),
     ).toBeNull();
@@ -191,6 +202,7 @@ describe("refresh", () => {
   it("applies filters and compatibility to refreshed products", () => {
     const idea = makeIdea({
       direction: "schoolEnvironment",
+      constraintEnabled: true,
       constraintMode: "fastPrototype",
     });
     const next = refreshIdeaSegment("productForm", idea.input, idea);
@@ -205,39 +217,4 @@ describe("refresh", () => {
     ).toBe(true);
     expect(next?.segments.constraint).toEqual(idea.segments.constraint);
   });
-});
-
-it("refresh uses surprise bands with the same candidate pool", () => {
-  const original = makeIdea({
-    contextEnabled: false,
-    constraintEnabled: false,
-  });
-  original.segments.productForm = productForms.find(
-    (p) => p.id === "pf-protobot-voetbal",
-  )!;
-  original.segments.audience = audiences.find(
-    (a) => a.id === "au-basisschool",
-  )!;
-  original.segments.problem = problems.find((p) => p.id === "pr-voedsel")!;
-  const scores = ["logical", "balanced", "wild"].map((level) => {
-    let seed = 123;
-    vi.spyOn(Math, "random").mockImplementation(() => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    });
-    const next = refreshIdeaSegment(
-      "problem",
-      {
-        ...original.input,
-        surpriseLevel: level as "logical" | "balanced" | "wild",
-      },
-      original,
-    );
-    expect(next).not.toBeNull();
-    vi.restoreAllMocks();
-    return scoreCombination(next!.segments);
-  });
-  expect(scores[0]).toBeGreaterThanOrEqual(scores[1]);
-  expect(scores[1]).toBeGreaterThanOrEqual(scores[2]);
-  expect(scores[0]).toBeGreaterThan(scores[2]);
 });

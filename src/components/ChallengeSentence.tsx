@@ -1,6 +1,9 @@
 import { Idea, IdeaSegmentKey } from "@/types/generator";
 import { contextPhrase } from "@/lib/formatIdea";
 import ChallengeSegment from "@/components/ChallengeSegment";
+const sentenceStyle =
+  "text-left text-[clamp(40px,5.35vw,84px)] font-black leading-[1.04] tracking-[-0.038em] [overflow-wrap:anywhere]";
+
 interface ChallengeSentenceProps {
   idea: Idea;
   lockedSegments: Partial<Record<IdeaSegmentKey, boolean>>;
@@ -26,7 +29,7 @@ export default function ChallengeSentence({
   };
   return (
     <>
-      <h1 className="m-0 text-left text-[clamp(40px,5.35vw,84px)] font-black leading-[1.04] tracking-[-0.038em] [overflow-wrap:anywhere]">
+      <h1 className={sentenceStyle}>
         <span className="text-[#25282d]">Ontwerp een</span>{" "}
         {segment("productForm")} <span className="text-[#25282d]">voor</span>{" "}
         {segment("audience")} <span className="text-[#25282d]">om</span>{" "}
@@ -36,12 +39,10 @@ export default function ChallengeSentence({
         <span className="text-[#25282d]">.</span>
       </h1>
       {idea.segments.constraint && (
-        <p
-          data-testid="constraint"
-          className="mt-6 text-xl font-bold leading-relaxed md:text-2xl"
-        >
+        <p data-testid="constraint" className={`mt-5 ${sentenceStyle}`}>
           <span className="text-[#25282d]">Randvoorwaarde:</span>{" "}
-          {segment("constraint")}.
+          {segment("constraint")}
+          <span className="text-[#25282d]">.</span>
         </p>
       )}
       {idea.improvements?.map((text, index) => (

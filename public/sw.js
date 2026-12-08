@@ -1,7 +1,7 @@
 /* global self, caches, fetch, URL */
 
 const CACHE_PREFIX = "ontwerpprikkel-app-";
-const CACHE_VERSION = `${CACHE_PREFIX}v1`;
+const CACHE_VERSION = `${CACHE_PREFIX}v2`;
 const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
