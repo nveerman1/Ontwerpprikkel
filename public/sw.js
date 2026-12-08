@@ -19,6 +19,7 @@ const STATIC_ASSET_PATTERN =
 const isSameOrigin = (url) => url.origin === self.location.origin;
 
 const isStaticAsset = (url) =>
+  url.pathname === "/manifest.webmanifest" ||
   url.pathname.startsWith("/_next/static/") ||
   STATIC_ASSET_PATTERN.test(url.pathname);
 
